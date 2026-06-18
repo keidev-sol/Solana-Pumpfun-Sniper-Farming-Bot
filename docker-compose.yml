@@ -1,0 +1,55 @@
+# One command to run everything:  docker compose up --build
+#
+#   postgres + redis           -> backing services
+#   bot (serve)                -> dashboard at http://localhost:3030
+#
+# Reads .env for Helius endpoints + dev keypair. DATABASE_URL/REDIS_URL are
+# overridden here to point at the compose service names.
+#
+# To run other commands against the same services, e.g. the detector:
+#   docker compose run --rm bot pumpfun-bot detect
+#   docker compose run --rm bot pumpfun-bot watch
+#   docker compose run --rm bot pumpfun-bot doctor
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pumpbot
+      POSTGRES_PASSWORD: pumpbot
+      POSTGRES_DB: pumpbot
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pumpbot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  bot:
+    build: .
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgres://pumpbot:pumpbot@postgres:5432/pumpbot
+      REDIS_URL: redis://redis:6379
+    ports: ["3030:3030"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    # mount config so you can edit without rebuilding
+    volumes:
+      - ./config.toml:/app/config.toml:ro
+      # Uncomment once you have a dev keypair (needed for monitor/launch, not serve):
+      # - ./dev-keypair.json:/app/dev-keypair.json:ro
+
+volumes:
+  pgdata:

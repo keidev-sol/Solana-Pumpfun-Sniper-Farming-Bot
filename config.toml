@@ -1,0 +1,134 @@
+# =====================================================================
+# Pump.fun launch-and-exit bot — configuration
+# =====================================================================
+# All operational thresholds live here. Secrets (keypair, RPC tokens,
+# DB/Redis URLs) come from the environment / .env — see .env.example.
+#
+# Override the path with --config <file> or PUMPBOT_CONFIG=<file>.
+# =====================================================================
+
+[general]
+# "live"   -> sends real transactions
+# "dry_run"-> builds & simulates everything, never broadcasts
+# "replay" -> feeds historical events from Postgres through the strategy
+mode = "dry_run"
+# Path to the kill-switch file. If this file EXISTS, the bot refuses to
+# send any transaction (launch or sell) and the exit engine halts.
+kill_switch_file = "./KILL"
+log_level = "info"          # trace|debug|info|warn|error  (env RUST_LOG overrides)
+cluster = "mainnet"         # mainnet|devnet — affects program addresses sanity checks
+
+[rpc]
+# Standard JSON-RPC endpoint used for account reads, simulation, blockhash.
+# Overridden by RPC_ENDPOINT in .env (set to your Helius Pro URL there).
+http_url = "https://api.mainnet-beta.solana.com"
+# Commitment used for reads/confirmations.
+commitment = "confirmed"
+# Optional: separate sender RPC (e.g. a low-latency staked endpoint).
+send_url = ""               # empty -> reuse http_url
+
+[geyser]
+# Yellowstone gRPC endpoint. Overridden by LASERSTREAM_ENDPOINT in .env —
+# Helius LaserStream is Yellowstone-compatible, so it drops in directly.
+endpoint = "https://your-geyser-endpoint:10000"
+# x-token auth header: set GEYSER_X_TOKEN, or it is auto-derived from the
+# api-key in LASERSTREAM_ENDPOINT.
+# Reconnect backoff (ms) on stream drop.
+reconnect_backoff_ms = 1000
+reconnect_backoff_max_ms = 30000
+# Commitment level for the subscription: processed|confirmed|finalized.
+# "processed" gives the lowest latency for sniper detection.
+commitment = "processed"
+
+[token]
+# The mint you are launching / tracking. Leave empty before launch;
+# the launcher writes the generated mint back here (and to Redis).
+mint = ""
+# Your dev wallet pubkey (the position owner). Keypair path in env.
+dev_wallet = ""
+
+[detector]
+# A buy landing within this many ms of the bonding-curve creation slot
+# is flagged as a likely snipe.
+sniper_window_ms = 1500
+# Min SOL size to even bother classifying (filters dust).
+min_sol_lamports = 1000000        # 0.001 SOL
+# Track repeated cross-token same-pattern buyers across this many recent
+# launches (requires Postgres history).
+cross_token_lookback_launches = 200
+# A wallet seen sniping >= this many distinct tokens is tagged "serial_sniper".
+serial_sniper_min_tokens = 3
+
+[price]
+# Pump.fun bonding-curve virtual reserve seeds (constant-product).
+# These are the program defaults; the tracker reads live reserves from
+# the on-chain account and only uses these as a fallback / sanity bound.
+initial_virtual_token_reserves = 1073000000000000   # 1,073,000,000 * 1e6
+initial_virtual_sol_reserves   = 30000000000        # 30 SOL in lamports
+initial_real_token_reserves    = 793100000000000    # 793,100,000 * 1e6
+token_total_supply             = 1000000000000000   # 1,000,000,000 * 1e6
+token_decimals = 6
+# SOL/USD price feed for market-cap targets. If 0, mcap triggers are
+# evaluated in SOL terms only.
+sol_usd_price = 0.0
+
+[exit]
+# Which triggers are armed. Any armed trigger that fires causes a full exit.
+# (a) absolute price target, in SOL per token.
+price_target_sol = 0.0            # 0 disables
+# (b) market-cap target. Uses sol_usd_price if set, else interpreted as SOL mcap.
+mcap_target = 0.0                 # 0 disables
+# (c) net inflow: total SOL bought in by OTHERS (excluding your dev buy).
+net_inflow_target_sol = 5.0       # 0 disables
+# (d) trailing stop: after price peaks, exit if it retraces this fraction.
+trailing_stop_pct = 0.25          # 0 disables; 0.25 = sell on 25% drop from peak
+# Don't arm the trailing stop until price has risen at least this much
+# above cost basis (avoids whipsaw right after launch).
+trailing_arm_min_gain_pct = 0.50
+# Hard time stop: force-exit this many seconds after launch regardless.
+max_hold_seconds = 0              # 0 disables
+
+[sell]
+# Slippage protection: minimum SOL out as a fraction of the quoted amount.
+# 0.90 means abort if we'd receive < 90% of the simulated quote.
+min_sol_out_pct = 0.90
+# Absolute abort: if simulated slippage exceeds this, do NOT send.
+max_slippage_pct = 0.20
+# Compute-unit price (micro-lamports) for the priority fee on the sell.
+priority_fee_microlamports = 5000000
+compute_unit_limit = 120000
+
+[jito]
+enabled = true
+# Block-engine base URL (region-specific). e.g.
+#   https://mainnet.block-engine.jito.wtf
+#   https://amsterdam.mainnet.block-engine.jito.wtf
+block_engine_url = "https://mainnet.block-engine.jito.wtf"
+# Tip in lamports attached to launch bundle and to the sell.
+launch_tip_lamports = 1000000     # 0.001 SOL
+sell_tip_lamports   = 2000000     # 0.002 SOL — bid higher to win the sell race
+# One of Jito's tip accounts is chosen at random each bundle.
+
+[launch]
+name = "My Token"
+symbol = "MYT"
+description = "Launched by pumpfun-bot"
+# Either a direct metadata JSON URI, OR set image_path to have the bot
+# upload image+metadata to pump.fun's IPFS endpoint and use the result.
+metadata_uri = ""
+image_path = ""                   # local path to image to upload
+telegram = ""
+twitter = ""
+website = ""
+# Dev buy bundled atomically with create. SOL spent buying your own token.
+dev_buy_sol = 0.5
+# Max slippage tolerated on the dev buy (fraction).
+dev_buy_max_slippage_pct = 0.15
+
+[storage]
+# Channel/key prefix for Redis.
+redis_prefix = "pumpbot"
+# Stream name for classified events.
+redis_event_stream = "pumpbot:events"
+# Postgres connection comes from env DATABASE_URL.
+run_migrations_on_start = true

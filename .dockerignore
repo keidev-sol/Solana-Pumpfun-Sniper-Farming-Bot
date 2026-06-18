@@ -1,0 +1,8 @@
+target
+.git
+.env
+*.json
+!Cargo.lock
+KILL
+assets
+README.md

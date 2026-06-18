@@ -1,0 +1,8 @@
+/target
+.env
+*.json
+!Cargo.lock
+dev-keypair.json
+KILL
+.sqlx
+launched-mint.txt

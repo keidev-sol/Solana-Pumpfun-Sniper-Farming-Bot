@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/><stop offset="1" stop-color="#0c111b"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111722"/><stop offset="1" stop-color="#0a0e14"/>
+    </linearGradient>
+    <linearGradient id="sol" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14f195"/><stop offset="1" stop-color="#9945ff"/>
+    </linearGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14f195" stop-opacity="0.30"/><stop offset="1" stop-color="#14f195" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+
+  <!-- topbar -->
+  <rect x="0" y="0" width="1200" height="64" fill="#0a0e14"/>
+  <line x1="0" y1="64" x2="1200" y2="64" stroke="#1f2937"/>
+  <text x="32" y="34" font-size="22" fill="url(#sol)">◎</text>
+  <text x="56" y="32" font-size="17" font-weight="700" fill="#e6edf3">pumpfun-bot</text>
+  <text x="56" y="48" font-size="10" fill="#8b98a9" letter-spacing="2">LAUNCH · DETECT · EXIT</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12">
+    <rect x="930" y="20" width="62" height="26" rx="13" fill="#111722" stroke="#14f195" opacity="0.9"/>
+    <text x="961" y="37" text-anchor="middle" fill="#14f195">LIVE</text>
+    <rect x="1000" y="20" width="56" height="26" rx="13" fill="#111722" stroke="#1f2937"/>
+    <text x="1028" y="37" text-anchor="middle" fill="#3fb950">●live</text>
+    <rect x="1064" y="20" width="104" height="26" rx="8" fill="#111722" stroke="#1f2937"/>
+    <text x="1116" y="37" text-anchor="middle" fill="#e6edf3">KILL: OFF</text>
+  </g>
+
+  <!-- mint row -->
+  <text x="32" y="100" font-size="11" fill="#8b98a9" letter-spacing="2">MINT</text>
+  <text x="78" y="100" font-size="13" fill="#14f195" font-family="ui-monospace, monospace">7xKq9aB3c…W6P4pump</text>
+
+  <!-- KPI cards -->
+  <g>
+    <!-- card template repeated -->
+    <g transform="translate(32,120)">
+      <rect width="178" height="92" rx="13" fill="url(#card)" stroke="#1f2937"/>
+      <text x="16" y="26" font-size="10" fill="#8b98a9" letter-spacing="1">PRICE</text>
+      <text x="16" y="56" font-size="22" font-weight="600" fill="#e6edf3" font-family="ui-monospace, monospace">0.00000123</text>
+      <text x="16" y="78" font-size="10" fill="#8b98a9">SOL / token</text>
+    </g>
+    <g transform="translate(222,120)">
+      <rect width="178" height="92" rx="13" fill="url(#card)" stroke="#1f2937"/>
+      <text x="16" y="26" font-size="10" fill="#8b98a9" letter-spacing="1">UNREALIZED PNL</text>
+      <text x="16" y="56" font-size="22" font-weight="600" fill="#3fb950" font-family="ui-monospace, monospace">+2.41 ◎</text>
+      <text x="16" y="78" font-size="10" fill="#3fb950">+48.2%</text>
+    </g>
+    <g transform="translate(412,120)">
+      <rect width="178" height="92" rx="13" fill="url(#card)" stroke="#1f2937"/>
+      <text x="16" y="26" font-size="10" fill="#8b98a9" letter-spacing="1">POSITION</text>
+      <text x="16" y="56" font-size="22" font-weight="600" fill="#e6edf3" font-family="ui-monospace, monospace">38.21M</text>
+      <text x="16" y="78" font-size="10" fill="#8b98a9">cost 0.0000083 ◎</text>
+    </g>
+    <g transform="translate(602,120)">
+      <rect width="178" height="92" rx="13" fill="url(#card)" stroke="#1f2937"/>
+      <text x="16" y="26" font-size="10" fill="#8b98a9" letter-spacing="1">NET INFLOW (OTHERS)</text>
+      <text x="16" y="56" font-size="22" font-weight="600" fill="#e6edf3" font-family="ui-monospace, monospace">6.13</text>
+      <text x="16" y="78" font-size="10" fill="#8b98a9">SOL</text>
+    </g>
+    <g transform="translate(792,120)">
+      <rect width="178" height="92" rx="13" fill="url(#card)" stroke="#1f2937"/>
+      <text x="16" y="26" font-size="10" fill="#8b98a9" letter-spacing="1">MARKET CAP</text>
+      <text x="16" y="56" font-size="22" font-weight="600" fill="#e6edf3" font-family="ui-monospace, monospace">42,180</text>
+      <text x="16" y="78" font-size="10" fill="#8b98a9">FDV</text>
+    </g>
+    <g transform="translate(982,120)">
+      <rect width="186" height="92" rx="13" fill="url(#card)" stroke="#1f2937"/>
+      <text x="16" y="26" font-size="10" fill="#8b98a9" letter-spacing="1">PEAK</text>
+      <text x="16" y="56" font-size="22" font-weight="600" fill="#e6edf3" font-family="ui-monospace, monospace">0.00000131</text>
+      <text x="16" y="78" font-size="10" fill="#8b98a9">SOL / token</text>
+    </g>
+  </g>
+
+  <!-- chart -->
+  <g transform="translate(32,232)">
+    <rect width="1136" height="220" rx="13" fill="url(#card)" stroke="#1f2937"/>
+    <text x="18" y="28" font-size="13" font-weight="600" fill="#e6edf3">Price</text>
+    <text x="1118" y="28" text-anchor="end" font-size="11" fill="#8b98a9" font-family="monospace">min 0.0000009 · max 0.0000013 · 240 pts</text>
+    <path d="M20,180 L120,168 L220,150 L320,158 L420,120 L520,128 L620,86 L720,96 L820,60 L920,74 L1020,52 L1116,64 L1116,200 L20,200 Z" fill="url(#fill)"/>
+    <path d="M20,180 L120,168 L220,150 L320,158 L420,120 L520,128 L620,86 L720,96 L820,60 L920,74 L1020,52 L1116,64" fill="none" stroke="#14f195" stroke-width="2.5"/>
+    <circle cx="1116" cy="64" r="4" fill="#14f195"/>
+  </g>
+
+  <!-- trades table -->
+  <g transform="translate(32,470)">
+    <rect width="558" height="256" rx="13" fill="url(#card)" stroke="#1f2937"/>
+    <text x="18" y="28" font-size="13" font-weight="600" fill="#e6edf3">Live trades</text>
+    <line x1="0" y1="44" x2="558" y2="44" stroke="#1f2937"/>
+    <g font-size="11" fill="#8b98a9" font-family="monospace">
+      <text x="18" y="60">SIDE</text><text x="120" y="60">SOL</text><text x="230" y="60">TOKENS</text><text x="360" y="60">TRADER</text><text x="470" y="60">FLAGS</text>
+    </g>
+    <g font-size="12" font-family="ui-monospace, monospace">
+      <text x="18" y="86" fill="#3fb950">BUY</text><text x="120" y="86" fill="#e6edf3">0.500</text><text x="230" y="86" fill="#e6edf3">9.81M</text><text x="360" y="86" fill="#e6edf3">7xK…W6P</text>
+      <rect x="468" y="76" width="74" height="16" rx="5" fill="#161d2b" stroke="#9945ff" opacity="0.7"/><text x="505" y="88" text-anchor="middle" fill="#9945ff" font-size="9">dev</text>
+      <text x="18" y="112" fill="#3fb950">BUY</text><text x="120" y="112" fill="#e6edf3">0.812</text><text x="230" y="112" fill="#e6edf3">4.02M</text><text x="360" y="112" fill="#e6edf3">9aB…k2Q</text>
+      <rect x="468" y="102" width="84" height="16" rx="5" fill="#161d2b" stroke="#f85149" opacity="0.8"/><text x="510" y="114" text-anchor="middle" fill="#f85149" font-size="9">⚡ sniper</text>
+      <text x="18" y="138" fill="#3fb950">BUY</text><text x="120" y="138" fill="#e6edf3">0.140</text><text x="230" y="138" fill="#e6edf3">0.61M</text><text x="360" y="138" fill="#e6edf3">Cx2…7nf</text><text x="470" y="138" fill="#8b98a9">—</text>
+      <text x="18" y="164" fill="#f85149">SELL</text><text x="120" y="164" fill="#e6edf3">0.221</text><text x="230" y="164" fill="#e6edf3">1.02M</text><text x="360" y="164" fill="#e6edf3">3Av…6jT</text><text x="470" y="164" fill="#8b98a9">—</text>
+      <text x="18" y="190" fill="#3fb950">BUY</text><text x="120" y="190" fill="#e6edf3">1.000</text><text x="230" y="190" fill="#e6edf3">3.88M</text><text x="360" y="190" fill="#e6edf3">Df…Xjh</text>
+      <rect x="468" y="180" width="84" height="16" rx="5" fill="#161d2b" stroke="#f85149" opacity="0.8"/><text x="510" y="192" text-anchor="middle" fill="#f85149" font-size="9">⚡ sniper</text>
+    </g>
+  </g>
+
+  <!-- exit decisions -->
+  <g transform="translate(610,470)">
+    <rect width="558" height="256" rx="13" fill="url(#card)" stroke="#1f2937"/>
+    <text x="18" y="28" font-size="13" font-weight="600" fill="#e6edf3">Exit-engine decisions</text>
+    <line x1="0" y1="44" x2="558" y2="44" stroke="#1f2937"/>
+    <g font-size="11" fill="#8b98a9" font-family="monospace">
+      <text x="18" y="60">WHEN</text><text x="80" y="60">TRIGGER</text><text x="200" y="60">FIRED</text><text x="300" y="60">PRICE</text><text x="430" y="60">uPNL</text>
+    </g>
+    <g font-size="12" font-family="ui-monospace, monospace" fill="#e6edf3">
+      <text x="18" y="86" fill="#8b98a9">2s</text><text x="80" y="86">trailing</text><text x="200" y="86" fill="#3fb950">✓ FIRED</text><text x="300" y="86">0.00000118</text><text x="430" y="86" fill="#3fb950">+2.41</text>
+      <text x="18" y="112" fill="#8b98a9">6s</text><text x="80" y="112">net_inflow</text><text x="200" y="112" fill="#8b98a9">—</text><text x="300" y="112">0.00000121</text><text x="430" y="112" fill="#3fb950">+2.55</text>
+      <text x="18" y="138" fill="#8b98a9">9s</text><text x="80" y="138">net_inflow</text><text x="200" y="138" fill="#8b98a9">—</text><text x="300" y="138">0.00000119</text><text x="430" y="138" fill="#3fb950">+2.40</text>
+      <text x="18" y="164" fill="#8b98a9">13s</text><text x="80" y="164">trailing</text><text x="200" y="164" fill="#8b98a9">—</text><text x="300" y="164">0.00000131</text><text x="430" y="164" fill="#3fb950">+3.10</text>
+      <text x="18" y="190" fill="#8b98a9">18s</text><text x="80" y="190">price</text><text x="200" y="190" fill="#8b98a9">—</text><text x="300" y="190">0.00000102</text><text x="430" y="190" fill="#3fb950">+1.80</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+[package]
+name = "pumpfun-bot"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.79"
+description = "Solana Pump.fun launch-and-exit bot: Yellowstone gRPC -> Redis -> Postgres"
+license = "MIT OR Apache-2.0"
+default-run = "pumpfun-bot"
+
+[[bin]]
+name = "pumpfun-bot"
+path = "src/main.rs"
+
+[dependencies]
+# --- async runtime ---
+tokio = { version = "1.40", features = ["full"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# --- error handling / logging ---
+anyhow = "1"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# --- config / serde ---
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15"
+
+# --- time / numbers ---
+chrono = { version = "0.4", features = ["serde"] }
+rust_decimal = { version = "1", features = ["serde", "db-tokio-postgres"] }
+
+# --- Solana ---
+# NOTE: Solana crates move fast. These pin to the agave/solana 2.x line.
+# If your existing pipeline pins a specific minor, match it here to avoid
+# dependency-tree conflicts (especially with yellowstone-grpc-proto).
+solana-sdk = "2.1"
+solana-client = "2.1"
+solana-transaction-status = "2.1"
+solana-account-decoder = "2.1"
+# NOTE: spl-token / spl-associated-token-account / mpl-token-metadata are
+# intentionally NOT used — they pull spl-token-2022 -> curve25519-dalek 3.2.1
+# (zeroize <1.4), which conflicts with rustls (zeroize >=1.6). The few bits we
+# need (ATA derivation, idempotent-create ix, program ids) are inlined in
+# src/pumpfun/spl.rs.
+
+# --- serialization for on-chain data ---
+borsh = { version = "1", features = ["derive"] }
+bincode = "1"
+bs58 = "0.5"
+base64 = "0.22"
+
+# --- Yellowstone gRPC / Geyser ---
+# Match the version to the Geyser plugin running on your RPC node.
+yellowstone-grpc-client = "4"
+yellowstone-grpc-proto = "4"
+tonic = { version = "0.12", features = ["tls", "tls-roots"] }
+prost = "0.13"
+
+# --- hot state / persistence ---
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager", "json"] }
+# Postgres via tokio-postgres (NOT sqlx): cargo version-resolves sqlx's optional
+# sqlx-mysql driver even when disabled, which pulls rsa -> zeroize ^1.5 and
+# conflicts irreconcilably with Solana's curve25519-dalek 3.2.1 (zeroize <1.4).
+# tokio-postgres has no sibling-driver baggage. We run migrations + queries with
+# raw/parameterized SQL, so nothing is lost.
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4"] }
+deadpool-postgres = "0.14"
+
+# --- HTTP (Jito block-engine REST + pump.fun metadata upload) ---
+reqwest = { version = "0.12", features = ["json", "multipart", "rustls-tls"] }
+rand = "0.8"
+
+# --- web dashboard (REST + WebSocket API, static file serving) ---
+axum = { version = "0.7", features = ["ws"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "cors", "trace"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

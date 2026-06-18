@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" font-family="ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#0d1320"/>
+    </linearGradient>
+    <linearGradient id="sol" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14f195"/>
+      <stop offset="1" stop-color="#9945ff"/>
+    </linearGradient>
+    <radialGradient id="glowG" cx="0.18" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#14f195" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#14f195" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowP" cx="0.85" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#9945ff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#9945ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="0.6"/></filter>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#glowG)"/>
+  <rect width="1280" height="320" fill="url(#glowP)"/>
+
+  <!-- candlestick / price motif -->
+  <g opacity="0.9" transform="translate(70,70)">
+    <g stroke="#14f195" stroke-width="3" fill="#14f195">
+      <line x1="10" y1="120" x2="10" y2="180"/>   <rect x="3" y="135" width="14" height="35" rx="2"/>
+      <line x1="44" y1="100" x2="44" y2="170"/>   <rect x="37" y="118" width="14" height="40" rx="2"/>
+      <line x1="78" y1="70"  x2="78" y2="150"/>   <rect x="71" y="88"  width="14" height="48" rx="2"/>
+    </g>
+    <g stroke="#9945ff" stroke-width="3" fill="#9945ff">
+      <line x1="112" y1="40" x2="112" y2="120"/>  <rect x="105" y="50" width="14" height="55" rx="2"/>
+      <line x1="146" y1="18" x2="146" y2="96"/>   <rect x="139" y="28" width="14" height="48" rx="2"/>
+    </g>
+    <polyline points="10,150 44,128 78,98 112,62 146,40" fill="none" stroke="url(#sol)" stroke-width="3" stroke-linecap="round" filter="url(#soft)"/>
+  </g>
+
+  <text x="300" y="150" font-size="64" font-weight="800" fill="#e6edf3" letter-spacing="-1">
+    pumpfun<tspan fill="url(#sol)">-bot</tspan>
+  </text>
+  <text x="302" y="196" font-size="23" fill="#8b98a9" letter-spacing="0.5">
+    Solana Pump.fun launch &amp; exit bot — detect snipers, exit on target
+  </text>
+
+  <!-- pipeline chips -->
+  <g font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">
+    <g transform="translate(302,236)">
+      <rect width="158" height="34" rx="17" fill="#111722" stroke="#1f2937"/>
+      <text x="79" y="22" text-anchor="middle" fill="#14f195">Yellowstone gRPC</text>
+    </g>
+    <text x="472" y="258" fill="#8b98a9">→</text>
+    <g transform="translate(490,236)">
+      <rect width="78" height="34" rx="17" fill="#111722" stroke="#1f2937"/>
+      <text x="39" y="22" text-anchor="middle" fill="#e6edf3">Redis</text>
+    </g>
+    <text x="580" y="258" fill="#8b98a9">→</text>
+    <g transform="translate(598,236)">
+      <rect width="96" height="34" rx="17" fill="#111722" stroke="#1f2937"/>
+      <text x="48" y="22" text-anchor="middle" fill="#e6edf3">Postgres</text>
+    </g>
+    <text x="706" y="258" fill="#8b98a9">→</text>
+    <g transform="translate(724,236)">
+      <rect width="150" height="34" rx="17" fill="#111722" stroke="#9945ff"/>
+      <text x="75" y="22" text-anchor="middle" fill="#9945ff">Jito exit bundle</text>
+    </g>
+  </g>
+
+  <!-- rust badge -->
+  <g transform="translate(1120,60)">
+    <circle r="46" cx="46" cy="46" fill="#111722" stroke="url(#sol)" stroke-width="2"/>
+    <text x="46" y="40" text-anchor="middle" font-size="13" fill="#8b98a9" font-family="ui-monospace, monospace">built in</text>
+    <text x="46" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#e6edf3" font-family="ui-monospace, monospace">Rust</text>
+  </g>
+</svg>

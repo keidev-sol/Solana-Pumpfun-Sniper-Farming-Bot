@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pumpfun-bot · dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◎</span>
+      <div>
+        <h1>pumpfun-bot</h1>
+        <span class="subtitle">launch · detect · exit</span>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <span id="mode" class="pill pill-mode">—</span>
+      <span id="conn" class="pill pill-off">offline</span>
+      <button id="killBtn" class="kill" title="Toggle kill switch">KILL: —</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="mint-row">
+      <span class="label">MINT</span>
+      <code id="mint" class="mint">not set</code>
+      <span class="spacer"></span>
+      <span id="armed" class="pill pill-warn hidden">no exit armed</span>
+    </section>
+
+    <section class="kpis">
+      <div class="card kpi">
+        <span class="kpi-label">Price</span>
+        <span id="price" class="kpi-value">—</span>
+        <span class="kpi-unit">SOL / token</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Unrealized PnL</span>
+        <span id="pnl" class="kpi-value">—</span>
+        <span id="pnlPct" class="kpi-unit">—</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Position</span>
+        <span id="position" class="kpi-value">—</span>
+        <span id="costBasis" class="kpi-unit">—</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Net inflow (others)</span>
+        <span id="inflow" class="kpi-value">—</span>
+        <span class="kpi-unit">SOL</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Market cap</span>
+        <span id="mcap" class="kpi-value">—</span>
+        <span class="kpi-unit">FDV</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label">Peak</span>
+        <span id="peak" class="kpi-value">—</span>
+        <span class="kpi-unit">SOL / token</span>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Price</h2>
+        <span id="chartMeta" class="muted">—</span>
+      </div>
+      <canvas id="chart" height="220"></canvas>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head"><h2>Live trades</h2><span class="muted">most recent first</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Side</th><th>SOL</th><th>Tokens</th><th>Trader</th><th>Flags</th></tr></thead>
+            <tbody id="trades"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Flagged snipers</h2><span class="muted">cross-token</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Wallet</th><th>Tokens</th><th>Buys</th><th>Label</th></tr></thead>
+            <tbody id="snipers"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>Exit-engine decisions</h2><span class="muted">audit log</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>When</th><th>Trigger</th><th>Fired</th><th>Price</th><th>Inflow</th><th>uPnL</th><th>Detail</th></tr></thead>
+          <tbody id="decisions"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="thresholds card">
+      <div class="card-head"><h2>Armed triggers</h2></div>
+      <div id="thresholds" class="threshold-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="muted">read-only over Yellowstone → Redis → Postgres · the only write is the kill switch</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
